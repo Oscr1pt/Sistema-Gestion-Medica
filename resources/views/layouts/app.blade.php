@@ -32,9 +32,9 @@ border-radius:6px;
 @guest
 
 <nav class="navbar navbar-expand-md navbar-light bg-white shadow-sm">
-<div class="container">
+<div class="{{ request()->routeIs('login') ? 'container-fluid px-0' : 'container' }}">
 
-<a class="navbar-brand" href="#">
+<a class="navbar-brand" href="{{ route('login') }}">
 <i class="fa-solid fa-hospital"></i> Sistema Médico
 </a>
 
@@ -61,9 +61,13 @@ border-radius:6px;
 </div>
 </nav>
 
-<div class="container mt-4">
-@yield('content')
-</div>
+@if(request()->routeIs('login'))
+    @yield('content')
+@else
+    <div class="container mt-4">
+        @yield('content')
+    </div>
+@endif
 
 @endguest
 
@@ -76,8 +80,10 @@ border-radius:6px;
 <!-- SIDEBAR -->
 <div class="bg-dark text-white p-3 vh-100" style="width:260px;">
 
-<h4 class="text-center mb-4">
+<h4 class="text-center">
+<a class="text-decoration-none text-white" href="{{ route('home') }}">
 <i class="fa-solid fa-hospital"></i> Gestión Médica
+</a>
 </h4>
 
 <hr>
@@ -91,7 +97,7 @@ border-radius:6px;
 </li>
 
 <li class="nav-item mb-2">
-<a class="nav-link text-white" href="{{ route('clients.index') }}">
+<a class="nav-link text-white" href="{{ route('patients.index') }}">
 <i class="fa fa-user-injured"></i> Pacientes
 </a>
 </li>
@@ -153,6 +159,8 @@ onclick="event.preventDefault(); document.getElementById('logout-form').submit()
 @endauth
 
 </div>
+
+
 
 </body>
 </html>

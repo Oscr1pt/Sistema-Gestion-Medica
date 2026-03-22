@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Spatie\Permission\Traits\HasRoles;
 
 
-class Client extends Model
+class patient extends Model
 {
     use HasFactory, HasRoles;
 
@@ -17,10 +17,10 @@ class Client extends Model
      * @var array
      */
     protected $fillable = [
-        'cedula', 'nombre_cliente'
+        'cedula', 'nombre_paciente', 'telefono', 'direccion', 'email'
     ];
 
-    // Relación Uno a Uno: Un cliente TIENE UN perfil
+    // Relación Uno a Uno: Un paciente TIENE UN perfil
     public function profile()
     {
         return $this->hasOne(Profile::class);

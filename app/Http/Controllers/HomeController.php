@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\Client;
+use App\Models\Patient;
 use App\Models\Product;
 use App\Models\Order;
 
@@ -26,7 +26,7 @@ class HomeController extends Controller
      */
     public function index()
     {
-        $pacientes = Client::count();
+        $pacientes = Patient::count();
         $productos = Product::count();
         $ordenes = Order::count();
 

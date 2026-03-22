@@ -4,142 +4,168 @@
 
 <style>
 
-body{
-background: linear-gradient(135deg,#0d6efd,#4facfe);
-height:100vh;
+body {
+    margin: 0 !important;
+    padding: 0 !important;
 }
 
-.login-card{
-border-radius:15px;
-box-shadow:0 10px 30px rgba(0,0,0,0.2);
+.navbar {
+    margin: 0 !important;
 }
 
-.system-title{
-font-weight:700;
-color:#0d6efd;
+
+.login-container {
+    position: relative;
+    min-height: calc(100vh - 70px); 
+    background: url('/images/logoMedico.webp') no-repeat;
+    background-size: cover;
+    width: 100%;
+}
+
+
+/* CAPA AZUL */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 32, 96, 0.85);
+}
+
+/* CONTENIDO */
+.login-content {
+    position: relative;
+    z-index: 2;
+    min-height: calc(100vh - 70px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* CARD */
+.login-card {
+    max-width: 400px;
+    margin: auto;
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+    background: rgba(255,255,255,0.95);
 }
 
 </style>
 
-<div class="container vh-100 d-flex align-items-center justify-content-center">
 
-<div class="col-md-5">
+<div class="login-container">
 
-<div class="card login-card border-0">
+    <!-- OVERLAY -->
+    <div class="overlay"></div>
 
-<div class="card-body p-5">
+    <!-- CONTENIDO -->
+    <div class="login-content d-flex flex-column justify-content-center align-items-center">
 
-<div class="text-center mb-4">
+        <!-- CARD LOGIN -->
+        <div class="card login-card border-0 shadow">
 
-<i class="fa-solid fa-user-doctor fa-3x text-primary mb-3"></i>
+            <div class="card-body p-5">
 
-<h3 class="system-title">
-Sistema de Citas Médicas
-</h3>
+                <div class="text-center mb-4">
+                    <i class="fa-solid fa-user-doctor fa-3x text-primary mb-3"></i>
+                    <h5>Panel de acceso</h5>
+                </div>
 
-<p class="text-muted">
-Panel de acceso
-</p>
+                <form method="POST" action="{{ route('login') }}">
+                @csrf
 
-</div>
+                <div class="mb-3">
 
-<form method="POST" action="{{ route('login') }}">
-@csrf
+                    <label class="form-label">Correo electrónico</label>
 
-<div class="mb-3">
+                    <input
+                    id="email"
+                    type="email"
+                    class="form-control @error('email') is-invalid @enderror"
+                    name="email"
+                    value="{{ old('email') }}"
+                    required
+                    autofocus
+                    >
 
-<label class="form-label">Correo electrónico</label>
+                    @error('email')
+                    <span class="invalid-feedback">
+                        <strong>{{ $message }}</strong>
+                    </span>
+                    @enderror
 
-<input
-id="email"
-type="email"
-class="form-control @error('email') is-invalid @enderror"
-name="email"
-value="{{ old('email') }}"
-required
-autocomplete="email"
-autofocus
->
-
-@error('email')
-<span class="invalid-feedback">
-<strong>{{ $message }}</strong>
-</span>
-@enderror
-
-</div>
+                </div>
 
 
-<div class="mb-3">
+                <div class="mb-3">
 
-<label class="form-label">Contraseña</label>
+                    <label class="form-label">Contraseña</label>
 
-<input
-id="password"
-type="password"
-class="form-control @error('password') is-invalid @enderror"
-name="password"
-required
-autocomplete="current-password"
->
+                    <input
+                    id="password"
+                    type="password"
+                    class="form-control @error('password') is-invalid @enderror"
+                    name="password"
+                    required
+                    >
 
-@error('password')
-<span class="invalid-feedback">
-<strong>{{ $message }}</strong>
-</span>
-@enderror
+                    @error('password')
+                    <span class="invalid-feedback">
+                        <strong>{{ $message }}</strong>
+                    </span>
+                    @enderror
 
-</div>
-
-
-<div class="mb-3 form-check">
-
-<input
-class="form-check-input"
-type="checkbox"
-name="remember"
-id="remember"
-{{ old('remember') ? 'checked' : '' }}
->
-
-<label class="form-check-label">
-Recordarme
-</label>
-
-</div>
+                </div>
 
 
-<div class="d-grid">
+                <div class="mb-3 form-check">
 
-<button type="submit" class="btn btn-primary btn-lg">
+                    <input
+                    class="form-check-input"
+                    type="checkbox"
+                    name="remember"
+                    id="remember"
+                    {{ old('remember') ? 'checked' : '' }}
+                    >
 
-<i class="fa-solid fa-right-to-bracket"></i>
- Iniciar Sesión
+                    <label class="form-check-label">
+                        Recordarme
+                    </label>
 
-</button>
-
-</div>
+                </div>
 
 
-@if (Route::has('password.request'))
+                <div class="d-grid">
 
-<div class="text-center mt-3">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="fa-solid fa-right-to-bracket"></i> Iniciar Sesión
+                    </button>
 
-<a class="text-decoration-none" href="{{ route('password.request') }}">
-¿Olvidaste tu contraseña?
-</a>
+                </div>
 
-</div>
 
-@endif
+                @if (Route::has('password.request'))
 
-</form>
+                <div class="text-center mt-3">
 
-</div>
+                    <a class="text-decoration-none" href="{{ route('password.request') }}">
+                        ¿Olvidaste tu contraseña?
+                    </a>
 
-</div>
+                </div>
 
-</div>
+                @endif
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
 
 </div>
 
